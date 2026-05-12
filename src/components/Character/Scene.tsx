@@ -12,6 +12,7 @@ import {
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
 import { setProgress } from "../Loading";
+import { applyGirlAvatarStyle } from "./utils/avatarStyle";
 
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
@@ -59,6 +60,7 @@ const Scene = () => {
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
           mixer = animations.mixer;
           let character = gltf.scene;
+          applyGirlAvatarStyle(character);
           setChar(character);
           scene.add(character);
           headBone = character.getObjectByName("spine006") || null;

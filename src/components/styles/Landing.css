@@ -104,11 +104,14 @@
   max-width: 1920px;
   max-height: 1080px;
   transform: translateX(-50%);
+  transform-style: preserve-3d;
   width: 100%;
   left: 50%;
   z-index: 0;
   bottom: 50px;
   pointer-events: inherit;
+  will-change: transform;
+  transition: opacity 0.15s linear;
 }
 .character-model::after {
   content: "";
@@ -145,6 +148,61 @@
   position: relative;
   pointer-events: none;
   z-index: 2;
+}
+.character-image-model {
+  --avatar-x: 0;
+  --avatar-y: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  perspective: 1200px;
+  transition: none;
+}
+.character-image-model .character-rim {
+  opacity: 0.85;
+  will-change: transform;
+}
+.hero-girl-avatar-wrap {
+  position: relative;
+  z-index: 2;
+  height: min(84vh, 900px);
+  max-width: min(42vw, 720px);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 48% 48% 0 0;
+  transform-origin: 50% 58%;
+  transform-style: preserve-3d;
+  transition: filter 0.25s ease;
+  -webkit-mask-image: radial-gradient(
+      ellipse 57% 72% at 50% 46%,
+      #000 68%,
+      rgba(0, 0, 0, 0.72) 78%,
+      transparent 100%
+    ),
+    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(
+      ellipse 57% 72% at 50% 46%,
+      #000 68%,
+      rgba(0, 0, 0, 0.72) 78%,
+      transparent 100%
+    ),
+    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+.hero-girl-avatar {
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 54%;
+  will-change: transform, filter;
+  transition: none;
 }
 .character-hover {
   position: absolute;
@@ -295,8 +353,12 @@ h2.landing-info-h2 {
   .character-model {
     height: 100vh;
     bottom: 0;
-    z-index: 11;
+    z-index: 8;
     position: fixed;
+  }
+  .hero-girl-avatar-wrap {
+    height: min(88vh, 940px);
+    max-width: min(40vw, 720px);
   }
   .character-model::after,
   .character-model::before {
@@ -305,25 +367,26 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 50%;
     left: auto;
-    right: 66%;
+    right: 68%;
+    z-index: 13;
     transform: translate(0%, -50%);
   }
 
   .landing-info {
     bottom: auto;
     top: 51%;
-    z-index: inherit;
+    z-index: 13;
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 66%;
+    left: 68%;
   }
 }
 @media screen and (min-width: 1200px) {
   .landing-intro {
     top: 50%;
     left: auto;
-    right: 70%;
+    right: 72%;
     transform: translate(0%, -50%);
   }
 
@@ -334,10 +397,14 @@ h2.landing-info-h2 {
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 70%;
+    left: 72%;
   }
 }
 @media screen and (min-width: 1600px) {
+  .hero-girl-avatar-wrap {
+    height: min(90vh, 1000px);
+    max-width: min(38vw, 780px);
+  }
   .landing-intro h2 {
     font-size: 35px;
   }

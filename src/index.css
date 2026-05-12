@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Geist:wght@100..900&display=swap");
 
 :root {
   font-family: "Geist", sans-serif;
@@ -98,6 +98,20 @@ body {
   margin: auto;
   margin-top: 50px;
   margin-bottom: -100px;
+  z-index: 14;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 80%, rgba(194, 164, 255, 0.12), transparent 34%),
+    var(--backgroundColor);
+}
+
+.techstack::before {
+  content: "";
+  position: absolute;
+  inset: -120px 0 0;
+  z-index: -1;
+  background: var(--backgroundColor);
 }
 
 .techstack h2 {
